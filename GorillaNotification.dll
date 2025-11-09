@@ -1,0 +1,39 @@
+# Define a list to store active players and their statuses
+active_players = []
+
+def notify_player(player, message):
+    # Send a notification to a single player
+    print(f"Notification to {player.name}: {message}")
+    # In an actual mod, you'd send a message to the player in-game (this is a placeholder)
+
+def notify_all(message):
+    # Send a notification to all players in the game
+    for player in active_players:
+        notify_player(player, message)
+
+def on_player_joined(player):
+    # Notify all players when a new player joins the game
+    message = f"{player.name} has joined the game!"
+    notify_all(message)
+
+def on_player_left(player):
+    # Notify all players when a player leaves the game
+    message = f"{player.name} has left the game!"
+    notify_all(message)
+
+def on_player_tagged(tagged_player, tagger):
+    # Notify everyone when a player gets tagged
+    message = f"{tagged_player.name} has been tagged by {tagger.name}!"
+    notify_all(message)
+
+def on_custom_event(player, event):
+    # Notify all players of a custom event (e.g., completing a task)
+    message = f"{player.name} has {event}!"
+    notify_all(message)
+
+
+
+
+
+
+ts better work
